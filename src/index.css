@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* ---------------- Base ---------------- */
+@layer base {
+  html, body, #root { height: 100%; }
+
+  /* Theme base — single source of truth */
+  html {
+    @apply bg-white text-neutral-900 transition-colors duration-300;
+    color-scheme: light;
+  }
+  html.dark {
+    @apply bg-black text-white transition-colors duration-300;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    @apply antialiased;
+  }
+}
+
+/* --------------- Components --------------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply bg-black text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200;
+  }
+  .btn-ghost {
+    @apply rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800;
+  }
+}
+
+/* --------------- Utilities --------------- */
+@layer utilities {
+  .container-pad { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+
+  /* Nicely balanced multi-line headings */
+  .text-balance { text-wrap: balance; }
+
+  /* Optional: soft fade masks for slider edges (apply to a wrapper) */
+  .edge-fade-left {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 40px);
+    mask-image: linear-gradient(to right, transparent 0, black 40px);
+  }
+  .edge-fade-right {
+    -webkit-mask-image: linear-gradient(to left, transparent 0, black 40px);
+    mask-image: linear-gradient(to left, transparent 0, black 40px);
+  }
+
+  /* Slow spin (used by the rotating “contact •” circle) */
+  .animate-spin-slow { animation: spin 10s linear infinite; }
+}
+
+/* --------------- Keyframes --------------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); } /* duplicate track => -50% loops seamlessly */
+}
+
+@keyframes float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* Tailwind has a built-in spin keyframe via animate-spin,
+   but we declare it here to guarantee availability in v4 arbitrary setup */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
